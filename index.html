@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☕ Café Investment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5efe6;
+    --latte: #c8a97e;
+    --espresso: #3b1f0e;
+    --mocha: #6b3a2a;
+    --foam: #faf6f0;
+    --warm-shadow: rgba(59,31,14,0.12);
+    --card-bg: rgba(255,252,248,0.92);
+    --border: rgba(200,169,126,0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Serif JP', serif;
+    background-color: var(--cream);
+    color: var(--espresso);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(200,169,126,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(107,58,42,0.1) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a97e' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 16px 100px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 32px 0 24px;
+    position: relative;
+  }
+  .header-icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 8px;
+    animation: steamRise 3s ease-in-out infinite;
+  }
+  @keyframes steamRise {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-4px) rotate(2deg); }
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--espresso);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .header p {
+    font-size: 0.78rem;
+    color: var(--mocha);
+    margin-top: 6px;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+  }
+
+  /* Tab navigation */
+  .tabs {
+    display: flex;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 5px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px var(--warm-shadow);
+    border: 1px solid var(--border);
+  }
+  .tab {
+    flex: 1;
+    padding: 9px 4px;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.78rem;
+    color: var(--mocha);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.04em;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, var(--mocha), var(--espresso));
+    color: var(--cream);
+    box-shadow: 0 2px 8px rgba(59,31,14,0.25);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px var(--warm-shadow);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--mocha);
+    margin-bottom: 14px;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* Stats grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    background: linear-gradient(145deg, var(--foam), var(--cream));
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    color: var(--mocha);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    opacity: 0.8;
+  }
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--espresso);
+    line-height: 1;
+  }
+  .stat-value.highlight {
+    color: var(--mocha);
+  }
+  .stat-sub {
+    font-size: 0.62rem;
+    color: var(--mocha);
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  /* Chart area */
+  .chart-container {
+    position: relative;
+    height: 160px;
+    margin: 8px 0;
+  }
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    height: 140px;
+    gap: 4px;
+    padding-bottom: 20px;
+  }
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar {
+    width: 100%;
+    background: linear-gradient(to top, var(--mocha), var(--latte));
+    border-radius: 4px 4px 2px 2px;
+    transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  .bar:hover {
+    filter: brightness(1.1);
+  }
+  .bar-label {
+    font-size: 0.6rem;
+    color: var(--mocha);
+    opacity: 0.7;
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .bar-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: 0.62rem;
+    padding: 4px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 10;
+  }
+  .bar:hover .bar-tooltip { opacity: 1; }
+
+  /* Streak & visual */
+  .streak-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .streak-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    transition: all 0.3s ease;
+  }
+  .streak-dot.visited {
+    background: linear-gradient(135deg, var(--latte), var(--mocha));
+    border-color: var(--mocha);
+    color: white;
+  }
+  .streak-dot.today {
+    border-color: var(--espresso);
+    box-shadow: 0 0 0 3px rgba(59,31,14,0.15);
+  }
+
+  /* Form */
+  .form-group {
+    margin-bottom: 14px;
+  }
+  .form-label {
+    font-size: 0.72rem;
+    color: var(--mocha);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .form-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--foam);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.9rem;
+    color: var(--espresso);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-input:focus {
+    border-color: var(--latte);
+    box-shadow: 0 0 0 3px rgba(200,169,126,0.15);
+  }
+  .btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--mocha), var(--espresso));
+    color: var(--cream);
+    border: none;
+    border-radius: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(59,31,14,0.25);
+    transition: all 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(59,31,14,0.3); }
+  .btn:active { transform: translateY(0); }
+
+  /* History list */
+  .history-item {
+    display: flex;
+    align-items: center;
+    padding: 11px 14px;
+    background: var(--foam);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    gap: 12px;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .history-date {
+    font-size: 0.68rem;
+    color: var(--mocha);
+    opacity: 0.8;
+    min-width: 52px;
+    text-align: center;
+  }
+  .history-dot { font-size: 1rem; }
+  .history-info { flex: 1; }
+  .history-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--espresso);
+    font-weight: 700;
+  }
+  .history-time {
+    font-size: 0.62rem;
+    color: var(--mocha);
+    opacity: 0.7;
+    margin-top: 1px;
+  }
+  .history-memo {
+    font-size: 0.68rem;
+    color: var(--mocha);
+    opacity: 0.75;
+    margin-top: 3px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .history-delete {
+    background: none;
+    border: none;
+    color: var(--mocha);
+    opacity: 0.4;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px;
+    transition: opacity 0.2s;
+  }
+  .history-delete:hover { opacity: 0.8; }
+
+  /* Section selector */
+  .period-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .period-tab {
+    padding: 6px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.72rem;
+    color: var(--mocha);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.06em;
+  }
+  .period-tab.active {
+    background: var(--espresso);
+    border-color: var(--espresso);
+    color: var(--cream);
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--mocha);
+    opacity: 0.6;
+  }
+  .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .empty-state p { font-size: 0.8rem; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--espresso);
+    color: var(--cream);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Decorative divider */
+  .divider {
+    text-align: center;
+    color: var(--latte);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    margin: 4px 0 14px;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <span class="header-icon">☕</span>
+    <h1>Café Investment</h1>
+    <p>自己投資の記録 — あなたのカフェ時間</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('dashboard')">📊 ダッシュボード</button>
+    <button class="tab" onclick="switchTab('record')">＋ 記録する</button>
+    <button class="tab" onclick="switchTab('history')">📋 履歴</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="tab-dashboard" class="section active">
+
+    <div class="period-tabs">
+      <button class="period-tab active" onclick="switchPeriod('week',this)">今週</button>
+      <button class="period-tab" onclick="switchPeriod('month',this)">今月</button>
+      <button class="period-tab" onclick="switchPeriod('year',this)">今年</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">☕ 投資サマリー</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">TOTAL SPENT</div>
+          <div class="stat-value highlight" id="stat-amount">¥0</div>
+          <div class="stat-sub">合計金額</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">VISITS</div>
+          <div class="stat-value" id="stat-visits">0</div>
+          <div class="stat-sub">訪問回数</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">AVG / VISIT</div>
+          <div class="stat-value" id="stat-avg">¥0</div>
+          <div class="stat-sub">1回の平均</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">BEST WEEK</div>
+          <div class="stat-value" id="stat-best">0回</div>
+          <div class="stat-sub">最多訪問週</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📈 訪問グラフ</div>
+      <div class="chart-container">
+        <div class="chart-bars" id="chart-bars"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗓 今月の記録</div>
+      <div class="divider">— この月のカフェ日 —</div>
+      <div class="streak-row" id="streak-row"></div>
+    </div>
+  </div>
+
+  <!-- RECORD -->
+  <div id="tab-record" class="section">
+    <div class="card">
+      <div class="card-title">☕ 今日のカフェを記録</div>
+      <div class="form-group">
+        <label class="form-label">DATE — 日付</label>
+        <input type="date" class="form-input" id="input-date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">AMOUNT — 金額（円）</label>
+        <input type="number" class="form-input" id="input-amount" placeholder="例: 650" min="0" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label class="form-label">MEMO — 備忘（任意）</label>
+        <textarea class="form-input" id="input-memo" placeholder="例: 読書3時間、集中できた" rows="3" style="resize:vertical; line-height:1.6;"></textarea>
+      </div>
+      <button class="btn" onclick="addRecord()">☕ 記録を追加する</button>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="tab-history" class="section">
+    <div class="period-tabs">
+      <button class="period-tab active" onclick="switchHistoryPeriod('week',this)">今週</button>
+      <button class="period-tab" onclick="switchHistoryPeriod('month',this)">今月</button>
+      <button class="period-tab" onclick="switchHistoryPeriod('year',this)">今年</button>
+      <button class="period-tab" onclick="switchHistoryPeriod('all',this)">全て</button>
+    </div>
+    <div id="history-list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- Data ----
+let records = JSON.parse(localStorage.getItem('cafe_records') || '[]');
+let currentPeriod = 'week';
+let currentHistoryPeriod = 'week';
+
+function save() {
+  localStorage.setItem('cafe_records', JSON.stringify(records));
+}
+
+// ---- Date helpers ----
+function today() { return new Date().toISOString().slice(0,10); }
+function getWeekStart(d) {
+  const dt = new Date(d);
+  const day = dt.getDay();
+  const diff = (day === 0 ? -6 : 1 - day);
+  dt.setDate(dt.getDate() + diff);
+  return dt.toISOString().slice(0,10);
+}
+function getMonthStart(d) { return d.slice(0,7) + '-01'; }
+function getYearStart(d) { return d.slice(0,4) + '-01-01'; }
+
+function filterByPeriod(recs, period) {
+  const t = today();
+  let start;
+  if (period === 'week') start = getWeekStart(t);
+  else if (period === 'month') start = getMonthStart(t);
+  else if (period === 'year') start = getYearStart(t);
+  else return recs;
+  return recs.filter(r => r.date >= start);
+}
+
+// ---- Toast ----
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ---- Tab switching ----
+function switchTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'history') renderHistory();
+}
+
+function switchPeriod(p, el) {
+  currentPeriod = p;
+  document.querySelectorAll('#tab-dashboard .period-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderDashboard();
+}
+
+function switchHistoryPeriod(p, el) {
+  currentHistoryPeriod = p;
+  document.querySelectorAll('#tab-history .period-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderHistory();
+}
+
+// ---- Add record ----
+function addRecord() {
+  const date = document.getElementById('input-date').value;
+  const amount = parseInt(document.getElementById('input-amount').value);
+  const memo = document.getElementById('input-memo').value.trim();
+  if (!date) { showToast('日付を入力してください'); return; }
+  if (!amount || amount <= 0) { showToast('金額を入力してください'); return; }
+  records.push({ id: Date.now(), date, amount, memo: memo || '' });
+  records.sort((a,b) => b.date.localeCompare(a.date));
+  save();
+  document.getElementById('input-amount').value = '';
+  document.getElementById('input-memo').value = '';
+  showToast('☕ 記録しました！');
+  renderDashboard();
+}
+
+// ---- Dashboard ----
+function renderDashboard() {
+  const filtered = filterByPeriod(records, currentPeriod);
+  const total = filtered.reduce((s,r) => s+r.amount, 0);
+  const visits = filtered.length;
+  const avg = visits ? Math.round(total/visits) : 0;
+
+  // Best week
+  const weekMap = {};
+  records.forEach(r => {
+    const ws = getWeekStart(r.date);
+    weekMap[ws] = (weekMap[ws]||0) + 1;
+  });
+  const best = Object.values(weekMap).length ? Math.max(...Object.values(weekMap)) : 0;
+
+  document.getElementById('stat-amount').textContent = '¥' + total.toLocaleString();
+  document.getElementById('stat-visits').textContent = visits + '回';
+  document.getElementById('stat-avg').textContent = '¥' + avg.toLocaleString();
+  document.getElementById('stat-best').textContent = best + '回';
+
+  renderChart();
+  renderStreak();
+}
+
+function renderChart() {
+  const bars = document.getElementById('chart-bars');
+  bars.innerHTML = '';
+
+  let labels = [], data = [];
+
+  if (currentPeriod === 'week') {
+    const ws = getWeekStart(today());
+    const days = ['月','火','水','木','金','土','日'];
+    for (let i=0;i<7;i++) {
+      const d = new Date(ws);
+      d.setDate(d.getDate()+i);
+      const ds = d.toISOString().slice(0,10);
+      labels.push(days[i]);
+      data.push(records.filter(r=>r.date===ds).reduce((s,r)=>s+r.amount,0));
+    }
+  } else if (currentPeriod === 'month') {
+    const ms = getMonthStart(today());
+    const year = parseInt(ms.slice(0,4)), month = parseInt(ms.slice(5,7));
+    const daysInMonth = new Date(year, month, 0).getDate();
+    for (let i=1;i<=daysInMonth;i++) {
+      const ds = year+'-'+String(month).padStart(2,'0')+'-'+String(i).padStart(2,'0');
+      labels.push(i%5===0||i===1?String(i):'');
+      data.push(records.filter(r=>r.date===ds).reduce((s,r)=>s+r.amount,0));
+    }
+  } else {
+    const yr = today().slice(0,4);
+    const months = ['1','2','3','4','5','6','7','8','9','10','11','12'];
+    for (let m=1;m<=12;m++) {
+      const prefix = yr+'-'+String(m).padStart(2,'0');
+      labels.push(months[m-1]+'月');
+      data.push(records.filter(r=>r.date.startsWith(prefix)).reduce((s,r)=>s+r.amount,0));
+    }
+  }
+
+  const maxVal = Math.max(...data, 1);
+
+  data.forEach((val, i) => {
+    const pct = Math.round((val / maxVal) * 100);
+    const group = document.createElement('div');
+    group.className = 'bar-group';
+    group.style.position = 'relative';
+
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (pct || 2) + '%';
+
+    const tooltip = document.createElement('div');
+    tooltip.className = 'bar-tooltip';
+    tooltip.textContent = val ? '¥'+val.toLocaleString() : '記録なし';
+    bar.appendChild(tooltip);
+
+    const lbl = document.createElement('div');
+    lbl.className = 'bar-label';
+    lbl.textContent = labels[i];
+    bar.appendChild(lbl);
+
+    group.appendChild(bar);
+    bars.appendChild(group);
+  });
+}
+
+function renderStreak() {
+  const row = document.getElementById('streak-row');
+  row.innerHTML = '';
+  const t = today();
+  const ms = getMonthStart(t);
+  const year = parseInt(ms.slice(0,4)), month = parseInt(ms.slice(5,7));
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const visitedDates = new Set(records.map(r=>r.date));
+
+  for (let i=1;i<=daysInMonth;i++) {
+    const ds = year+'-'+String(month).padStart(2,'0')+'-'+String(i).padStart(2,'0');
+    const dot = document.createElement('div');
+    dot.className = 'streak-dot' + (visitedDates.has(ds) ? ' visited' : '') + (ds===t ? ' today' : '');
+    dot.textContent = visitedDates.has(ds) ? '☕' : String(i);
+    dot.title = ds;
+    row.appendChild(dot);
+  }
+}
+
+// ---- History ----
+function renderHistory() {
+  const filtered = filterByPeriod(records, currentHistoryPeriod);
+  const list = document.getElementById('history-list');
+  list.innerHTML = '';
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">☕</div><p>この期間の記録はありません</p></div>';
+    return;
+  }
+
+  filtered.forEach(r => {
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    const dateObj = new Date(r.date + 'T00:00:00');
+    const dayNames = ['日','月','火','水','木','金','土'];
+    const dateStr = (r.date.slice(5).replace('-','/')) + '(' + dayNames[dateObj.getDay()] + ')';
+    item.innerHTML = `
+      <div class="history-dot">☕</div>
+      <div class="history-date">${dateStr}</div>
+      <div class="history-info">
+        <div class="history-amount">¥${r.amount.toLocaleString()}</div>
+        ${r.memo ? `<div class="history-memo">${r.memo.replace(/</g,'&lt;')}</div>` : ''}
+      </div>
+      <button class="history-delete" onclick="deleteRecord(${r.id})" title="削除">✕</button>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function deleteRecord(id) {
+  records = records.filter(r => r.id !== id);
+  save();
+  renderHistory();
+  renderDashboard();
+  showToast('🗑 削除しました');
+}
+
+// ---- Init ----
+(function init() {
+  const d = document.getElementById('input-date');
+  const now = new Date();
+  const local = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+  d.value = local;
+  renderDashboard();
+})();
+</script>
+</body>
+</html>
